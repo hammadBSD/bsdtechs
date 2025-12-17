@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+  background: black;
+  color: #000;
+  font-size: 20pt;
+}
+#text{font-size: 50px;font-weight: 500;}
+#text {
+  padding: 0 10px 0 0;
+  margin: 0;
+}
+
+
+#cursor {
+  margin: 0;
+  display: inline-block;
+}
+.overlay {
+    background-color: #fff;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon{width: 100px;}
+.line{
+    border-left: 2px solid rgb(228 69 37);
+    height: 120px;
+    
+    margin-left: 20px;
+}
+.divider{
+    padding-left: 20px;
+    height: 110px;
+    width: 177px;
+    background-color: #fff;
+    z-index: 9;
+    padding-top: 12px;
+}
+
+.loader-content {
+    width: 350px;
+    display: flex;
+}
+.wrapper{
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+<body>
+
+    
+
+    <div class="wrapper">
+
+        <h1>Body</h1>
+        
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.slim.js" crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/gsap.min.js"></script>
+    <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/SplitText3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/TextPlugin.min.js"></script>
+    <script>
+    $( window ).on( "load", function() {
+        animateIn();
+        setTimeout(animateOut, 7500);
+    });
+
+    var animateIn = function() {
+
+    var loader = gsap.timeline({repeat: 2, repeatDelay: 1});
+
+    loader.from('.overlay', {backgroundColor:'#e44525',height:0});
+
+    loader.from('.divider', {opacity:0});
+
+    loader.from('.line', 1, {height:0});
+
+    loader.from('.icon', 1, {opacity:0,x:200,rotation:360, transformOrigin:"center center"});
+
+    loader.from('.st1', 1, {rotation:360, transformOrigin:"bottom bottom"});
+        
+    loader.fromTo('#cursor', 1, {
+    autoAlpha: 0, 
+    x:-10}, 
+    {autoAlpha: 1, 
+        repeat: -1, 
+        ease: SteppedEase.config(1)
+    });
+
+    loader.to("#text", {
+        text: {
+            value: "Salsoft"
+        }, 
+        duration: 1,
+        ease: "power2"
+    });
+    loader.to("#text2", {
+        text: {
+            value: "Technologies"
+        }, 
+        duration: 1,
+        ease: "power2"
+    });
+
+    }
+
+    var animateOut = function(){
+
+        gsap.to('.overlay',{
+            backgroundColor:'#e44525',
+            height:0,
+            opacity:0
+        });
+
+    }
+    
+    </script>
+</body>
+</html>
